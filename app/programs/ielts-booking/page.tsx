@@ -2,11 +2,13 @@ import Hero from "../../components/Hero";
 import ExamCalendar from "./ExamCalendar";
 import { getExamDates, getProgramImage } from "../../lib/sanity";
 import { body, display } from "../../fonts";
+import { createPageMetadata } from "../../seo";
 
-export const metadata = {
-  title: "Book IELTS test — Official British Council Centre",
-  description: "Book your official British Council IELTS test at our Eldoret venue. View test dates, fees, and test-day guidelines.",
-};
+export const metadata = createPageMetadata({
+  title: "Book IELTS test in Eldoret | Official test centre",
+  description: "View available British Council IELTS exam dates at the Aussiz test centre in Eldoret and send a booking request.",
+  path: "/programs/ielts-booking",
+});
 
 const information = [
   {

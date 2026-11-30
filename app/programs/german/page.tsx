@@ -1,12 +1,14 @@
 import Link from "next/link";
 import Hero from "../../components/Hero";
 import { getProgramImage } from "../../lib/sanity";
+import { createPageMetadata } from "../../seo";
 import { body, display } from "../../fonts";
 
-export const metadata = {
-  title: "German language training (A1–B2)",
-  description: "German language courses from beginner (A1) to upper-intermediate (B2) at Aussiz Education. Preparation for Goethe-Institut certifications.",
-};
+export const metadata = createPageMetadata({
+  title: "German language courses A1–B2 in Eldoret",
+  description: "Study German from beginner A1 to upper-intermediate B2 and prepare for Goethe-Institut certification at Aussiz Education in Eldoret, Kenya.",
+  path: "/programs/german",
+});
 
 const levels = [
   { code: "A1", name: "Beginner", description: "Learn basic introductions and everyday phrases, and practise simple interactions. Suitable for learners with no prior German knowledge." },

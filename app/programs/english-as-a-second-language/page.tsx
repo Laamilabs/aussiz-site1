@@ -4,6 +4,7 @@ import { FaComments, FaHeadphones, FaBookOpen, FaPenFancy } from "react-icons/fa
 import { Schibsted_Grotesk, Public_Sans } from "next/font/google";
 import Hero from "../../components/Hero";
 import { getProgramImage } from "../../lib/sanity";
+import { createPageMetadata } from "../../seo";
 
 const display = Schibsted_Grotesk({
   subsets: ["latin"],
@@ -19,10 +20,11 @@ const body = Public_Sans({
   display: "swap",
 });
 
-export const metadata = {
-  title: "English as a Second Language | Aussiz Education",
-  description: "Build confidence in spoken and written English with English as a Second Language classes at Aussiz Education in Eldoret.",
-};
+export const metadata = createPageMetadata({
+  title: "English language classes in Eldoret",
+  description: "Build confidence in spoken and written English with practical English as a Second Language classes at Aussiz Education in Eldoret, Kenya.",
+  path: "/programs/english-as-a-second-language",
+});
 
 const skills = [
   {

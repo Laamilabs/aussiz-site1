@@ -1,12 +1,14 @@
 import Link from "next/link";
 import Hero from "../../components/Hero";
 import { getProgramImage } from "../../lib/sanity";
+import { createPageMetadata } from "../../seo";
 import { body, display } from "../../fonts";
 
-export const metadata = {
-  title: "IELTS training — Academic and General",
-  description: "IELTS Academic and General Training preparation with certified trainers. Classroom and online options available at Aussiz Education.",
-};
+export const metadata = createPageMetadata({
+  title: "IELTS Academic and General training in Eldoret",
+  description: "Prepare for IELTS Academic or General Training with certified trainers, classroom lessons and online classes at Aussiz Education in Eldoret.",
+  path: "/programs/ielts",
+});
 
 const modules = [
   {

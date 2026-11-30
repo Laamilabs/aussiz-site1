@@ -1,11 +1,13 @@
 import Link from "next/link";
 import Hero from "../../components/Hero";
+import { createPageMetadata } from "../../seo";
 import { body, display } from "../../fonts";
 
-export const metadata = {
-  title: "Student reviews — Aussiz Education",
-  description: "Read Google reviews from learners about IELTS, German, English and other training at Aussiz Education & Training.",
-};
+export const metadata = createPageMetadata({
+  title: "Student reviews of Aussiz Education",
+  description: "Read Google reviews from learners about IELTS, German, English and other training at Aussiz Education & Training in Eldoret.",
+  path: "/about/testimonials",
+});
 
 const featuredReview = {
   name: "Sharon Wabwile",

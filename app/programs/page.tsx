@@ -4,11 +4,13 @@ import Hero from "../components/ProgramsHero";
 import LanguageCourseCard from "./LanguageCourseCard";
 import CTASection from "../components/CTASection";
 import { getPrograms } from "../lib/sanity";
+import { createPageMetadata } from "../seo";
 
-export const metadata = {
-  title: "Programs | Aussiz Education",
-  description: "Explore computer, language, IELTS, and PTE programs at Aussiz Education & Training Ltd in Eldoret, Kenya.",
-};
+export const metadata = createPageMetadata({
+  title: "Courses and training programmes in Eldoret",
+  description: "Explore IELTS, PTE, German, English, healthcare and computer training programmes at Aussiz Education & Training in Eldoret, Kenya.",
+  path: "/programs",
+});
 
 const routes: Record<string, string> = {
   "computer-packages": "/programs/computer_packages",

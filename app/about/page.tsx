@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { HiArrowRight } from "react-icons/hi";
-import { FaUsers, FaStar, FaHandshake, FaPhoneAlt, FaWhatsapp, FaEnvelope, FaMapMarkerAlt } from "react-icons/fa";
+import { FaStar, FaPhoneAlt, FaWhatsapp, FaEnvelope, FaMapMarkerAlt } from "react-icons/fa";
 import { Schibsted_Grotesk, Public_Sans } from "next/font/google";
 import Hero from "../components/Hero";
+import { createPageMetadata } from "../seo";
 
 const display = Schibsted_Grotesk({
   subsets: ["latin"],
@@ -18,11 +19,11 @@ const body = Public_Sans({
   display: "swap",
 });
 
-export const metadata = {
-  title: "About Us — Aussiz Education & Training Ltd",
-  description:
-    "Aussiz Education & Training Ltd is an official IELTS exam centre and British Council IELTS partner in Eldoret, Kenya, with training in IELTS, PTE, German, English, healthcare and computer skills.",
-};
+export const metadata = createPageMetadata({
+  title: "About Aussiz Education & Training in Eldoret",
+  description: "Meet Aussiz Education & Training, an official IELTS test centre in Eldoret offering IELTS, PTE, German, English, healthcare and computer training.",
+  path: "/about",
+});
 
 const whyChoose = [
   "Official British Council IELTS exam centre",
@@ -109,9 +110,8 @@ const journeys = [
 ];
 
 const explore = [
-  { icon: <FaUsers />, title: "Our team", detail: "Meet our leadership and instructors", href: "/about/team" },
+  { icon: <FaPhoneAlt />, title: "Contact our team", detail: "Ask about courses, exams and class options", href: "/contact" },
   { icon: <FaStar />, title: "Success stories", detail: "Read student testimonials and reviews", href: "/about/testimonials" },
-  { icon: <FaHandshake />, title: "Partnerships", detail: "Our accreditations and affiliations", href: "/about/partnerships" },
 ];
 
 const heading = "font-[family-name:var(--font-hero-display)] font-bold tracking-tight text-[#003347]";
@@ -122,7 +122,7 @@ export default function AboutPage() {
       <Hero
         title="About Aussiz Education"
         subtitle="An official IELTS exam centre and British Council IELTS partner in Eldoret, Kenya, with training in languages, healthcare and computer skills under one roof."
-        ctaPrimary={{ label: "Meet our team", href: "/about/team" }}
+        ctaPrimary={{ label: "Contact our team", href: "/contact" }}
         ctaSecondary={{ label: "Read testimonials", href: "/about/testimonials" }}
       />
 

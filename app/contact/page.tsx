@@ -1,6 +1,7 @@
 import { FaMapMarkerAlt, FaPhoneAlt, FaWhatsapp, FaEnvelope, FaRegClock } from "react-icons/fa";
 import { Schibsted_Grotesk, Public_Sans } from "next/font/google";
 import BookingForm from "../components/BookingForm";
+import { createPageMetadata } from "../seo";
 
 const display = Schibsted_Grotesk({
   subsets: ["latin"],
@@ -16,10 +17,11 @@ const body = Public_Sans({
   display: "swap",
 });
 
-export const metadata = {
-  title: "Contact Us — Book an Appointment",
-  description: "Get in touch with Aussiz Education & Training Ltd in Eldoret, Kenya. Book an appointment for IELTS, PTE, or German language courses.",
-};
+export const metadata = createPageMetadata({
+  title: "Contact Aussiz Education in Eldoret",
+  description: "Contact Aussiz Education & Training in Eldoret, Kenya to ask about IELTS, PTE, German language courses and other training programmes.",
+  path: "/contact",
+});
 
 const hours = [
   { days: "Monday to Friday", time: "8:00 AM – 5:30 PM" },

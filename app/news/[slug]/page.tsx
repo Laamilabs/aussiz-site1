@@ -5,7 +5,8 @@ import { PortableText, type PortableTextComponents } from "@portabletext/react";
 import { HiArrowLeft } from "react-icons/hi";
 import { body, display } from "../../fonts";
 import SanityImageView from "../../components/SanityImageView";
-import { postProjection, sanityClient, type Post, type SanityImage } from "../../lib/sanity";
+import { postProjection, sanityClient, type Post, type SanityImage, urlForImage } from "../../lib/sanity";
+import { createPageMetadata } from "../../seo";
 
 const heading = "font-[family-name:var(--font-hero-display)] tracking-tight text-[#003347] scroll-mt-6";
 
@@ -74,8 +75,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const post = await getPost(slug);
   return post
-    ? { title: `${post.title} — Aussiz Education`, description: post.excerpt }
-    : { title: "Article not found — Aussiz Education" };
+    ? createPageMetadata({
+        title: post.title,
+        description: post.excerpt,
+        path: `/news/${post.slug}`,
+        image: post.featuredImage ? urlForImage(post.featuredImage, 1200, 630) : undefined,
+      })
+    : { title: "Article not found | Aussiz Education", robots: { index: false, follow: false } };
 }
 
 export default async function NewsArticle({ params }: { params: Promise<{ slug: string }> }) {

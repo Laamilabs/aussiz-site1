@@ -2,11 +2,13 @@ import Link from "next/link";
 import Hero from "../../components/Hero";
 import { getProgramImage } from "../../lib/sanity";
 import { body, display } from "../../fonts";
+import { createPageMetadata } from "../../seo";
 
-export const metadata = {
-  title: "PTE Academic training",
-  description: "PTE Academic computer-based English test preparation with practice modules, mock tests, and targeted scoring strategies at Aussiz Education.",
-};
+export const metadata = createPageMetadata({
+  title: "PTE Academic test preparation in Eldoret",
+  description: "Prepare for the computer-based PTE Academic English test with speaking, writing, reading, listening practice and mock tests at Aussiz Education.",
+  path: "/programs/pte",
+});
 
 const modules = [
   {

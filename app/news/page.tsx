@@ -3,11 +3,13 @@ import { HiArrowRight, HiArrowLeft } from "react-icons/hi";
 import { body, display } from "../fonts";
 import SanityImageView from "../components/SanityImageView";
 import { getPosts } from "../lib/sanity";
+import { createPageMetadata } from "../seo";
 
-export const metadata = {
-  title: "News & Updates — Aussiz Education",
-  description: "News, announcements, and course updates from Aussiz Education & Training in Eldoret, Kenya.",
-};
+export const metadata = createPageMetadata({
+  title: "Education news and updates from Aussiz",
+  description: "Read news, announcements, course updates and learning resources from Aussiz Education & Training in Eldoret, Kenya.",
+  path: "/news",
+});
 
 const PAGE_SIZE = 9; // cards per page (the featured article on page 1 is extra)
 

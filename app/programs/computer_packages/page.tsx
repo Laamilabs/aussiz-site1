@@ -15,6 +15,7 @@ import {
 import { Schibsted_Grotesk, Public_Sans } from "next/font/google";
 import Hero from "../../components/Hero";
 import { getProgramImage } from "../../lib/sanity";
+import { createPageMetadata } from "../../seo";
 
 const display = Schibsted_Grotesk({
   subsets: ["latin"],
@@ -30,11 +31,11 @@ const body = Public_Sans({
   display: "swap",
 });
 
-export const metadata = {
-  title: "Essential Computer Packages — Aussiz Education",
-  description:
-    "A practical 3 to 4 week digital skills course in Eldoret, Kenya covering computer fundamentals, Microsoft Word, Excel and PowerPoint, Canva, AI productivity tools and cybersecurity. No prerequisites.",
-};
+export const metadata = createPageMetadata({
+  title: "Computer packages course in Eldoret",
+  description: "Learn computer fundamentals, Microsoft Word, Excel, PowerPoint, Canva, AI productivity tools and cybersecurity in a practical 3 to 4 week course in Eldoret.",
+  path: "/programs/computer_packages",
+});
 
 const facts = [
   { icon: <FaLaptop />, label: "Course", value: "Essential Computer Packages" },
