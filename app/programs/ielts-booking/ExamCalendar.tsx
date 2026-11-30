@@ -5,7 +5,7 @@ import { HiArrowDown, HiCheck, HiChevronLeft, HiChevronRight } from "react-icons
 import type { ExamDate } from "../../lib/sanity";
 
 const EMAILJS_SERVICE_ID = "service_ntmapqe";
-const EMAILJS_TEMPLATE_ID = "template_39z61eb";
+const EMAILJS_TEMPLATE_ID = "template_dvq5dsk";
 
 const monthFormatter = new Intl.DateTimeFormat("en", { month: "long", year: "numeric", timeZone: "UTC" });
 const monthName = new Intl.DateTimeFormat("en", { month: "long", timeZone: "UTC" });
@@ -172,7 +172,7 @@ export default function ExamCalendar({ dates }: { dates: ExamDate[] }) {
     setSending(true);
     setStatus("");
     const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || EMAILJS_SERVICE_ID;
-    const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID || EMAILJS_TEMPLATE_ID;
+    const templateId = process.env.NEXT_PUBLIC_EMAILJS_IELTS_TEMPLATE_ID || EMAILJS_TEMPLATE_ID;
     const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
     if (!serviceId || !templateId || !publicKey) {
       setStatus("Online requests are not configured yet. Please email info@aussizeducationandtraining.net with your preferred IELTS date.");
