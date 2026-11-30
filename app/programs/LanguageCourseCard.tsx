@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { HiArrowRight } from "react-icons/hi";
+import { body, display } from "../fonts";
 
 interface LanguageCourseCardProps {
   image: string;
@@ -24,67 +25,77 @@ export default function LanguageCourseCard({
   span = "",
   isFeatured = false,
 }: LanguageCourseCardProps) {
-  // Determine card height & span logic for Bento Grid layout
+  const reduceMotion = useReducedMotion();
+
+  // Bento grid: a featured (col-span-2) tile is taller on larger screens
   const getHeightClass = () => {
-    if (span === "col-span-2") return "row-span-2 min-h-[380px]";
+    if (span.includes("col-span-2")) return "row-span-1 min-h-[280px] sm:row-span-2 sm:min-h-[380px]";
     return "row-span-1 min-h-[280px]";
   };
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={reduceMotion ? false : { opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
+      transition={{ duration: 0.45, ease: "easeOut" }}
       viewport={{ once: true }}
-      className={`${span} ${getHeightClass()} h-full`}
+      className={`${display.variable} ${body.variable} ${span} ${getHeightClass()} h-full font-[family-name:var(--font-hero-body)]`}
     >
       <Link
         href={href}
-        className="relative isolate flex h-full w-full flex-col justify-end overflow-hidden rounded-2xl px-6 pb-6 pt-32 group border border-white/10 hover:border-[#DB7A11]/50 transition-colors duration-500"
+        className="group relative isolate flex h-full w-full flex-col justify-end overflow-hidden rounded-sm border border-[#003347]/20 bg-[#003347] p-5 pt-32 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#003347] sm:p-6 sm:pt-32"
       >
-        {/* High-Quality Background Image */}
+        {/* Background image */}
         <Image
           src={image}
-          alt={title}
+          alt=""
           fill
-          quality={90}
-          className="absolute inset-0 -z-10 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          quality={85}
+          className="-z-10 object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:ease-out motion-safe:group-hover:scale-105"
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
         />
 
-        {/* High-Contrast Gradient Overlay (Dark base prevents washed-out image look) */}
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-gray-950 via-gray-950/40 to-transparent opacity-90 group-hover:opacity-80 transition-opacity duration-500" />
+        {/* Navy gradient keeps the text legible while the photo stays visible */}
+        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#00202e] via-[#003347]/55 to-transparent" />
 
-        {/* Featured Badge */}
+        {/* Featured badge */}
         {isFeatured && (
-          <div className="absolute top-4 right-4 z-20 bg-[#DB7A11] text-white text-xs font-semibold px-3 py-1 rounded-full shadow-md">
+          <span className="absolute right-4 top-4 rounded-sm bg-[#E97304] px-2.5 py-1 text-xs font-semibold text-[#003347]">
             Featured
-          </div>
+          </span>
         )}
 
-        {/* Minimal Content Overlay */}
-        <div className="z-10 flex flex-col gap-1.5">
-          {/* Subtle Level & Duration Row */}
+        {/* Content */}
+        <div className="flex flex-col gap-2">
           {(level || duration) && (
-            <div className="flex items-center gap-2 text-xs font-medium text-gray-300">
+            <div className="flex items-center gap-2.5 text-xs font-medium text-white/80">
               {level && <span>{level}</span>}
-              {level && duration && <span className="text-[#DB7A11]">•</span>}
+              {level && duration && (
+                <span aria-hidden="true" className="h-1.5 w-1.5 bg-[#E97304]" />
+              )}
               {duration && <span>{duration}</span>}
             </div>
           )}
 
-          {/* Title & Action Arrow */}
-          <div className="flex items-end justify-between gap-4 mt-1">
-            <h3 className="text-xl md:text-2xl font-bold text-white group-hover:text-[#DB7A11] transition-colors duration-300 line-clamp-2">
+          <div className="flex items-end justify-between gap-4">
+            <h3 className="line-clamp-2 font-[family-name:var(--font-hero-display)] text-xl font-bold leading-tight tracking-tight text-white md:text-2xl">
               {title}
             </h3>
-            
-            {/* Minimal Arrow Indicator */}
-            <div className="p-2.5 rounded-full bg-white/10 backdrop-blur-md border border-white/10 group-hover:bg-[#DB7A11] group-hover:border-[#DB7A11] transition-all duration-300 shrink-0">
-              <HiArrowRight className="w-4 h-4 text-white group-hover:translate-x-0.5 transition-transform duration-300" />
-            </div>
+
+            <span
+              aria-hidden="true"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm border border-white/30 bg-white/10 text-white transition-colors duration-300 group-hover:border-[#E97304] group-hover:bg-[#E97304] group-hover:text-[#003347]"
+            >
+              <HiArrowRight className="h-4 w-4 motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:translate-x-0.5" />
+            </span>
           </div>
         </div>
+
+        {/* Orange rule slides in along the bottom edge on hover */}
+        <span
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-[#E97304] motion-safe:transition-transform motion-safe:duration-300 group-hover:scale-x-100"
+        />
       </Link>
     </motion.div>
   );

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { body, display } from "../fonts";
 
 interface HeroProps {
   title: string;
@@ -22,48 +23,50 @@ export default function Hero({
   ctaSecondary,
 }: HeroProps) {
   return (
-    <section className="relative fira-sans-regular text-white py-24 md:py-32 px-6">
-      {/* Background */}
-      <div className="absolute inset-0 -z-10">
-        <img
-          src={backgroundImage}
-          alt={title}
-          className="w-full h-full object-cover"
-        />
+    <section
+      className={`${display.variable} ${body.variable} relative isolate overflow-hidden bg-[#003347] text-white font-[family-name:var(--font-hero-body)]`}
+    >
+      {/* Background photo: stays clearly visible, only dimmed slightly */}
+      <img
+        src={backgroundImage}
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 h-full w-full object-cover"
+      />
+      <div className="absolute inset-0 -z-10 bg-[#003347]/40 md:bg-transparent" />
 
-        <div className="absolute inset-0 bg-gradient-to-r from-[#52658C]/95 via-[#52658C]/80 to-transparent" />
-      </div>
-
-      {/* Content */}
-      <div className="max-w-7xl mx-auto relative z-10 grid grid-cols-1 md:grid-cols-2 items-center">
-        <div className="text-left">
-          <h1 className="fira-sans-bold text-4xl sm:text-5xl md:text-6xl font-bold leading-tight mb-6">
+      <div className="mx-auto flex min-h-[28rem] max-w-7xl items-center px-4 py-12 sm:px-6 md:min-h-[34rem] md:py-20 lg:min-h-[38rem]">
+        {/* Solid content panel: sharp corners, orange top rule */}
+        <div className="w-full max-w-2xl rounded-sm border-t-4 border-[#E97304] bg-[#003347]/95 p-6 shadow-2xl shadow-black/30 sm:p-10 md:p-12">
+          <h1 className="font-[family-name:var(--font-hero-display)] text-3xl font-bold leading-[1.1] tracking-tight text-balance sm:text-4xl md:text-5xl">
             {title}
           </h1>
 
-          <p className="fira-sans-regular text-lg md:text-xl text-blue-100/90 mb-10 max-w-xl">
+          <p className="mt-5 max-w-[60ch] text-base leading-relaxed text-white/80 sm:text-lg">
             {subtitle}
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-start items-start">
-            {ctaPrimary && (
-              <Link
-                href={ctaPrimary.href}
-                className="inline-block bg-[#E97304] hover:bg-[#DB7A11] text-white font-semibold px-10 py-3 rounded-full transition-colors text-center fira-sans-medium"
-              >
-                {ctaPrimary.label}
-              </Link>
-            )}
+          {(ctaPrimary || ctaSecondary) && (
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              {ctaPrimary && (
+                <Link
+                  href={ctaPrimary.href}
+                  className="inline-flex items-center justify-center rounded-sm bg-[#E97304] px-7 py-3 text-center text-base font-semibold text-[#003347] transition-colors hover:bg-[#F28A24] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                  {ctaPrimary.label}
+                </Link>
+              )}
 
-            {ctaSecondary && (
-              <Link
-                href={ctaSecondary.href}
-                className="inline-block border-2 border-white text-white hover:bg-white hover:text-[#003347] font-semibold px-10 py-3 rounded-full transition-colors text-center fira-sans-medium"
-              >
-                {ctaSecondary.label}
-              </Link>
-            )}
-          </div>
+              {ctaSecondary && (
+                <Link
+                  href={ctaSecondary.href}
+                  className="inline-flex items-center justify-center rounded-sm border border-white/40 px-7 py-3 text-center text-base font-semibold text-white transition-colors hover:border-white hover:bg-white hover:text-[#003347] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                  {ctaSecondary.label}
+                </Link>
+              )}
+            </div>
+          )}
         </div>
       </div>
     </section>

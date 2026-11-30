@@ -1,47 +1,53 @@
 import Link from "next/link";
+import Image from "next/image";
+import { ui, uiDisplay as display } from "../fonts";
 
+// Same pairing as the navbar so the page reads as one system
 export default function CTASection() {
   return (
-    <section className="p-6 bg-white dark:bg-[#003347] transition-colors duration-300">
+    <section
+      className={`${ui.className} px-4 sm:px-6 py-16 bg-white  transition-colors duration-300`}
+    >
       <div className="max-w-7xl mx-auto">
-        <div className="relative z-20 rounded-2xl shadow-xl overflow-hidden lg:grid lg:grid-cols-2 lg:gap-4 bg-[#52658C]">
-          
-          {/* Content Block */}
-          <div className="pt-10 pb-12 px-6 sm:pt-16 sm:px-8 lg:py-16 lg:pr-0">
-            <div className="lg:self-center text-left">
-              <h2 className="text-3xl leading-9 font-extrabold text-white sm:text-4xl sm:leading-10">
-                <span className="block">Ready to Take the Next Step?</span>
-              </h2>
-              
-              <p className="mt-4 text-base leading-6 text-blue-100/90 max-w-xl">
-                Book your IELTS test or enroll in a language course today. Our certified instructors are here to help you achieve your target score!
-              </p>
+        <div className="overflow-hidden rounded-sm bg-[#003347]    border  border-white/10 lg:grid lg:grid-cols-[1.1fr_1fr]">
+          {/* Content */}
+          <div className="px-6 py-12 sm:px-12 sm:py-16 lg:px-16 lg:py-20 flex flex-col justify-center">
+            <h2
+              className={`${display.className} text-3xl sm:text-4xl lg:text-[2.75rem] font-bold leading-[1.1] tracking-tight text-white max-w-xl`}
+            >
+              Ready to take the next step?
+            </h2>
 
-              {/* Action Buttons */}
-              <div className="mt-8 flex flex-wrap items-center gap-4">
-                <Link
-                  href="/languages/ielts-booking"
-                  className="bg-[#E97304] hover:bg-[#DB7A11] text-white font-semibold px-8 py-3 rounded-full shadow transition-colors duration-150 ease-in-out inline-block text-center"
-                >
-                  Book IELTS Test
-                </Link>
+            <p className="mt-5 text-base sm:text-lg leading-relaxed text-white/75 max-w-lg">
+              Book your IELTS test or enrol in a language course today. Our
+              certified instructors will help you reach your target score.
+            </p>
 
-                <Link
-                  href="/contact"
-                  className="border-2 border-white text-white hover:bg-white hover:text-[#003347] font-semibold px-8 py-3 rounded-full transition-colors duration-150 ease-in-out inline-block text-center"
-                >
-                  Contact Us
-                </Link>
-              </div>
+            <div className="mt-9 flex flex-wrap items-center gap-3">
+              <Link
+                href="/programs/ielts-booking"
+                className="inline-flex items-center justify-center h-12 px-7 rounded-sm bg-[#E97304] hover:bg-[#c96103] text-white font-semibold transition-colors duration-200 focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                Book IELTS test
+              </Link>
+
+              <Link
+                href="/contact"
+                className="inline-flex items-center justify-center h-12 px-7 rounded-sm border border-white/40 text-white font-semibold hover:bg-white hover:text-[#003347] hover:border-white transition-colors duration-200 focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                Contact us
+              </Link>
             </div>
           </div>
 
-          {/* Overlapping Image Container */}
-          <div className="relative pb-3/5 -mt-6 md:pb-1/2 min-h-[280px] lg:min-h-full">
-            <img
-              className="absolute inset-0 w-full h-full transform translate-x-6 translate-y-6 rounded-tl-xl object-cover object-left-top sm:translate-x-10 lg:translate-y-16 shadow-2xl"
+          {/* Image: flush to the card edge, with an orange edge where it meets the content */}
+          <div className="relative h-64 sm:h-80 lg:h-auto border-t-4 lg:border-t-0 lg:border-l-4 border-[#E97304]">
+            <Image
               src="/programs/complab1.png"
-              alt="IELTS Achievement Cup"
+              alt="Computer lab at Aussiz Education & Training"
+              fill
+              sizes="(min-width: 1024px) 45vw, 100vw"
+              className="object-cover"
             />
           </div>
         </div>

@@ -1,6 +1,20 @@
 // app/api/google-reviews/route.ts
 import { NextResponse } from "next/server";
 
+type PlaceReview = {
+  authorAttribution?: { displayName?: string; photoUri?: string };
+  rating?: number;
+  originalText?: { text?: string };
+  text?: { text?: string };
+};
+
+type PlaceResponse = {
+  displayName?: { text?: string };
+  userRatingCount?: number;
+  reviews?: PlaceReview[];
+  error?: { message?: string };
+};
+
 export async function GET() {
   const apiKey = process.env.GOOGLE_PLACES_API_KEY;
   const placeId = process.env.GOOGLE_PLACE_ID;
@@ -27,7 +41,7 @@ export async function GET() {
       },
     });
 
-    const data = await res.json();
+    const data: PlaceResponse = await res.json();
 
     if (!res.ok) {
       console.error("Google Places API Error:", data);
@@ -42,7 +56,7 @@ export async function GET() {
     console.log("Total Rating Count:", data.userRatingCount);
     console.log("Reviews Fetched:", data.reviews?.length || 0);
 
-    const formattedReviews = (data.reviews || []).map((rev: any) => ({
+    const formattedReviews = (data.reviews || []).map((rev) => ({
       author_name: rev.authorAttribution?.displayName || "Google Reviewer",
       profile_photo_url: rev.authorAttribution?.photoUri || "",
       rating: rev.rating || 5,

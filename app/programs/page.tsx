@@ -1,114 +1,78 @@
-// app/programs/languages/page.tsx
+import Link from "next/link";
+import { body, display } from "../fonts";
 import Hero from "../components/ProgramsHero";
 import LanguageCourseCard from "./LanguageCourseCard";
 import CTASection from "../components/CTASection";
+import { getPrograms } from "../lib/sanity";
 
 export const metadata = {
-  title: "Language Courses & Test Prep | Aussiz Education",
-  description: "IELTS, PTE Academic, German language training, Computer Packages, and Caregiving courses at Aussiz Education & Training Ltd in Eldoret, Kenya.",
+  title: "Programs | Aussiz Education",
+  description: "Explore computer, language, IELTS, and PTE programs at Aussiz Education & Training Ltd in Eldoret, Kenya.",
 };
 
-const programs = [
-  {
-    image: "/programs/computer.jpg",
-    title: "Computer Packages",
-    level: "Beginner to Advanced",
-    duration: "1 Month",
-    href: "/programs/computer_packages",
-    span: "col-span-2" // Makes this card wider
-  },
-  {
-    image: "/programs/language.jpg",
-    title: "PTE Academic",
-    level: "Intermediate+",
-    duration: "4 Weeks",
-    href: "/programs/pte"
-  },
-  {
-    image: "/programs/complab1.png",
-    title: "IELTS Training",
-    level: "Academic & General",
-    duration: "4 Weeks",
-    href: "/programs/ielts",
-    isFeatured: true // Highlights this card
-  },
-  {
-    image: "/programs/german.jpg",
-    title: "German A1-B2",
-    level: "Goethe Cert Prep",
-    duration: "2 Months/Level",
-    href: "/programs/german"
-  },
-  {
-    image: "/programs/care.jpg",
-    title: "Caregiving",
-    level: "Professional Cert",
-    duration: "6 Months",
-    href: "/programs/caregiving",
-    span: "col-span-2" // Makes this card wider
-  },
-  {
-    image: "/programs/ieltscup.jpg",
-    title: "IELTS Exam Booking",
-    level: "Academic & General",
-    duration: "4 Weeks",
-    href: "/programs/ielts",
-    isFeatured: true // Highlights this card
-  }
-];
+const routes: Record<string, string> = {
+  "computer-packages": "/programs/computer_packages",
+  german: "/programs/german",
+  ielts: "/programs/ielts",
+  "ielts-booking": "/programs/ielts-booking",
+  pte: "/programs/pte",
+  "english-as-a-second-language": "/programs/english-as-a-second-language",
+};
 
-export default function LanguagesPage() {
+export default async function ProgramsPage() {
+  const programs = await getPrograms();
+
   return (
-    <div>
+    <div className={`${display.variable} ${body.variable} font-[family-name:var(--font-hero-body)] [color-scheme:light]`}>
       <Hero
-        title="SELECT A COURSE BELOW"
-        subtitle="Whether you're preparing for IELTS or PTE Academic, learning German for migration, mastering computer skills, or starting a career in caregiving - our expert trainers provide practical, results-driven instruction to help you achieve your goals with confidence."
-        ctaPrimary={{
-          label: "Book IELTS Exam",
-          href: "/programs/ielts-booking",
-        }}
-        ctaSecondary={{
-          label: "Explore Courses",
-          href: "/programs/ielts",
-        }}
+        title="Select a course below"
+        subtitle="Prepare for IELTS or PTE, learn German or English, or build your computer skills with practical courses from our Eldoret team."
+        backgroundImage={programs.find((program) => program.featured)?.image ?? programs[0]?.image}
+        ctaPrimary={{ label: "Book IELTS exam", href: "/programs/ielts-booking" }}
+        ctaSecondary={{ label: "Explore courses", href: "#programs" }}
       />
 
-      <section className="py-16 px-4 bg-white">
-        <div className="max-w-7xl mx-auto">
-          {/* Header */}
-          <div className="mb-10 flex items-center justify-between gap-8">
+      <section id="programs" className="scroll-mt-4 bg-[#F3F6F9] px-4 py-12 sm:px-6 md:py-16">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-8 flex flex-col gap-5 md:mb-10 md:flex-row md:items-end md:justify-between md:gap-8">
             <div>
-              <h2 className="text-3xl font-bold text-[#52658C]">Our Programs</h2>
-              <p className="mt-2 text-[#52658C]/70 max-w-2xl">
-                Choose from our comprehensive range of courses designed to help you achieve your goals
+              <h2 className="font-[family-name:var(--font-hero-display)] text-3xl font-bold tracking-tight text-[#003347] md:text-4xl">
+                Our programs
+              </h2>
+              <p className="mt-2 max-w-2xl text-base leading-relaxed text-slate-600">
+                Choose from our range of courses designed to help you achieve your goals.
               </p>
             </div>
-            <a
-              href="/programs"
-              className="inline-block rounded-lg border border-[#52658C] px-6 py-2.5 text-sm font-semibold text-[#52658C] hover:bg-[#52658C] hover:text-white transition-colors duration-300"
+            <Link
+              href="/programs/ielts-booking"
+              className="inline-flex shrink-0 items-center justify-center rounded-sm border border-[#003347]/30 bg-white px-6 py-2.5 text-sm font-semibold text-[#003347] transition-colors hover:border-[#003347] hover:bg-[#003347] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#003347]"
             >
-              View All
-            </a>
+              Book IELTS exam
+            </Link>
           </div>
 
-          {/* Bento Grid - 3 columns */}
-          <div className="grid grid-cols-3 gap-6 auto-rows-[280px]">
-            {programs.map((program, index) => (
-              <LanguageCourseCard
-                key={index}
-                image={program.image}
-                title={program.title}
-                level={program.level}
-                duration={program.duration}
-                href={program.href}
-                span={program.span}
-                isFeatured={program.isFeatured}
-              />
-            ))}
-          </div>
+          {programs.length ? (
+            <div className="grid auto-rows-[280px] grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
+              {programs.map((program, index) => (
+                <LanguageCourseCard
+                  key={program._id}
+                  image={program.image}
+                  title={program.title}
+                  level={program.level}
+                  duration={program.duration}
+                  href={routes[program.slug] ?? `/programs/${program.slug}`}
+                  span={index === 0 ? "col-span-1 sm:col-span-2" : undefined}
+                  isFeatured={program.featured}
+                />
+              ))}
+            </div>
+          ) : (
+            <p className="rounded-sm border border-t-4 border-[#003347]/15 border-t-[#003347] bg-white p-8 text-center text-slate-600">
+              Programs are temporarily unavailable. Please contact us for course information.
+            </p>
+          )}
         </div>
       </section>
-
       <CTASection />
     </div>
   );

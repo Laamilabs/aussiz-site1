@@ -1,135 +1,167 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import { notFound } from "next/navigation";
+import { PortableText, type PortableTextComponents } from "@portabletext/react";
+import { HiArrowLeft } from "react-icons/hi";
+import { body, display } from "../../fonts";
+import SanityImageView from "../../components/SanityImageView";
+import { postProjection, sanityClient, type Post, type SanityImage } from "../../lib/sanity";
 
-export const metadata = {
-  title: "News Article — Aussiz Education",
-  description: "Read the latest news and updates from Aussiz Education & Training Ltd.",
-};
+const heading = "font-[family-name:var(--font-hero-display)] tracking-tight text-[#003347] scroll-mt-6";
 
-const articles: Record<
-  string,
-  { date: string; title: string; category: string; color: string; body: string[] }
-> = {
-  "ielts-test-dates-2026": {
-    date: "2026-07-15",
-    title: "IELTS Test Dates Announced for August — September 2026",
-    category: "Announcement",
-    color: "bg-harvest-orange text-white",
-    body: [
-      "We are pleased to announce the available IELTS test dates for the August and September 2026 sessions at our Eldoret venue.",
-      "Both Academic and General Training modules will be offered. Test dates are filling up quickly, so we encourage early registration.",
-      "To register, visit our booking page or contact us directly. Walk-ins are not accepted; pre-registration is mandatory.",
-      "For any questions regarding test format, preparation courses, or requirements, our team is available to assist you.",
-    ],
+const articleComponents: PortableTextComponents = {
+  types: {
+    image: ({ value }) => (
+      <div className="py-3">
+        <SanityImageView image={value as SanityImage} />
+      </div>
+    ),
   },
-  "pte-online-testing": {
-    date: "2026-06-28",
-    title: "PTE Academic Now Available for Online Testing",
-    category: "Update",
-    color: "bg-baltic-blue text-white",
-    body: [
-      "We are excited to announce that PTE Academic is now available for online testing through our supported remote proctoring programme.",
-      "This means you can take the exam from the comfort of your home, provided you meet the technical and environment requirements.",
-      "Our PTE preparation courses include specific modules for online test familiarity, including screen navigation and voice recording practice.",
-      "Contact us today to check your eligibility and book a slot.",
-    ],
+  block: {
+    h1: ({ children }) => <h2 className={`${heading} pt-8 text-3xl font-bold`}>{children}</h2>,
+    h2: ({ children }) => <h2 className={`${heading} pt-7 text-2xl font-bold`}>{children}</h2>,
+    h3: ({ children }) => <h3 className={`${heading} pt-6 text-xl font-bold`}>{children}</h3>,
+    h4: ({ children }) => <h4 className={`${heading} pt-5 text-lg font-bold`}>{children}</h4>,
+    h5: ({ children }) => <h5 className={`${heading} pt-5 text-base font-bold`}>{children}</h5>,
+    h6: ({ children }) => (
+      <h6 className={`${heading} pt-5 text-sm font-bold uppercase tracking-wider`}>{children}</h6>
+    ),
+    blockquote: ({ children }) => (
+      <blockquote className="rounded-sm border-l-4 border-[#E97304] bg-[#F3F6F9] px-5 py-4 font-[family-name:var(--font-hero-display)] text-lg font-semibold leading-snug text-[#003347]">
+        {children}
+      </blockquote>
+    ),
   },
-  "german-a2-enrollment": {
-    date: "2026-06-10",
-    title: "German A2 Cohort Starting Next Month — Limited Seats",
-    category: "Enrollment",
-    color: "bg-ochre text-white",
-    body: [
-      "Our German A2 cohort begins in August 2026 with a limited capacity of 15 students to ensure personalised attention.",
-      "The course runs for 12 weeks, covering grammar, vocabulary, listening, speaking, reading, and writing at the elementary level.",
-      "Early-bird registration by July 31st comes with a 10% discount. Visit our contact page or call us to secure your seat.",
-    ],
+  list: {
+    bullet: ({ children }) => (
+      <ul className="list-disc space-y-2 pl-6 marker:text-[#E97304]">{children}</ul>
+    ),
+    number: ({ children }) => (
+      <ol className="list-decimal space-y-2 pl-6 marker:font-semibold marker:text-[#003347]">{children}</ol>
+    ),
   },
-  "student-success-june": {
-    date: "2026-05-22",
-    title: "Congratulations to Our June 2026 Batch — 92% Pass Rate",
-    category: "Success",
-    color: "bg-green-600 text-white",
-    body: [
-      "We are thrilled to share that our June 2026 cohort achieved a remarkable 92% pass rate across IELTS and PTE assessments.",
-      "Several students exceeded their target bands, with notable performances in Speaking and Writing sections.",
-      "We extend our heartfelt congratulations to all our students and thank our trainers for their dedication and support.",
-      "Stay tuned for more success stories and upcoming cohort announcements.",
-    ],
-  },
-  "partnership-moe": {
-    date: "2026-05-01",
-    title: "Aussiz Recognised as a Registered Training Provider by the Ministry of Education",
-    category: "News",
-    color: "bg-baltic-blue text-white",
-    body: [
-      "Aussiz Education & Training Ltd has been officially registered as an approved training provider by the relevant authorities.",
-      "This recognition reinforces our commitment to maintaining the highest standards in language education and exam preparation.",
-      "Students can now pursue funded or subsidised training programmes through accredited channels.",
-      "We look forward to continuing our mission of making quality language education accessible to all.",
-    ],
+  marks: {
+    link: ({ children, value }) => {
+      const external = value?.href?.startsWith("http");
+      return (
+        <a
+          href={value?.href}
+          className="font-medium text-[#003347] underline decoration-[#E97304] decoration-2 underline-offset-4 transition-colors hover:bg-[#E97304]/15"
+          target={external ? "_blank" : undefined}
+          rel={external ? "noreferrer" : undefined}
+        >
+          {children}
+        </a>
+      );
+    },
   },
 };
 
-export async function generateStaticParams() {
-  return Object.keys(articles).map((slug) => ({ slug }));
+async function getPost(slug: string): Promise<Post | null> {
+  try {
+    return await sanityClient.fetch(
+      `*[_type == "post" && slug.current == $slug && publishedAt <= now()][0] { ${postProjection} }`,
+      { slug },
+      { next: { revalidate: 300 } },
+    );
+  } catch (error) {
+    console.error("Could not load article from Sanity", error);
+    return null;
+  }
 }
 
-export default async function NewsArticlePage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const article = articles[slug];
+  const post = await getPost(slug);
+  return post
+    ? { title: `${post.title} — Aussiz Education`, description: post.excerpt }
+    : { title: "Article not found — Aussiz Education" };
+}
 
-  if (!article) {
-    return (
-      <div className="py-20 px-4 text-center">
-        <h1 className="text-3xl font-bold text-baltic-blue mb-4">
-          Article Not Found
-        </h1>
-        <p className="text-gray-600 mb-6">
-          The article you are looking for does not exist or has been moved.
-        </p>
-        <Link
-          href="/news"
-          className="inline-block bg-harvest-orange hover:bg-ochre text-white font-semibold px-6 py-3 rounded-full transition-colors"
-        >
-          Back to News
-        </Link>
-      </div>
-    );
-  }
+export default async function NewsArticle({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const post = await getPost(slug);
+  if (!post) notFound();
+
+  const backLink = (
+    <Link
+      href="/news"
+      className="inline-flex items-center gap-2 rounded-sm border border-[#003347]/25 bg-white px-3.5 py-2 text-sm font-semibold text-[#003347] transition-colors hover:border-[#003347] hover:bg-[#003347] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#003347]"
+    >
+      <HiArrowLeft className="h-4 w-4" />
+      All news
+    </Link>
+  );
 
   return (
-    <div>
-      <section className="bg-baltic-blue text-white py-12 px-4">
-        <div className="max-w-3xl mx-auto">
-          <Link
-            href="/news"
-            className="text-blue-200 hover:text-white text-sm mb-4 inline-block"
-          >
-            &larr; Back to News
-          </Link>
-          <span className={`inline-block text-xs font-bold px-3 py-1 rounded-full ${article.color} mb-4`}>
-            {article.category}
-          </span>
-          <h1 className="text-3xl sm:text-4xl font-bold mb-2">
-            {article.title}
-          </h1>
-          <p className="text-blue-200 text-sm">{article.date}</p>
-        </div>
-      </section>
+    <article
+      className={`${display.variable} ${body.variable} bg-white px-4 py-10 font-[family-name:var(--font-hero-body)] [color-scheme:light] sm:px-6 md:py-14`}
+    >
+      <div className="mx-auto max-w-5xl">
+        {backLink}
 
-      <section className="py-16 px-4">
-        <article className="max-w-3xl mx-auto">
-          <div className="prose prose-lg max-w-none text-gray-700 leading-relaxed">
-            {article.body.map((paragraph, i) => (
-              <p key={i}>{paragraph}</p>
-            ))}
+        {/* Header */}
+        <header className="mx-auto mt-8 max-w-3xl border-t-4 border-[#003347] pt-6 md:mt-10">
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="rounded-sm bg-[#E97304] px-2.5 py-1 text-xs font-semibold text-[#003347]">
+              {post.category || "Blog"}
+            </span>
+            <time className="text-sm font-medium text-slate-500" dateTime={post.publishedAt}>
+              {new Date(post.publishedAt).toLocaleDateString("en-KE", {
+                dateStyle: "long",
+                timeZone: "Africa/Nairobi",
+              })}
+            </time>
           </div>
-        </article>
-      </section>
-    </div>
+
+          <h1 className="mt-4 font-[family-name:var(--font-hero-display)] text-3xl font-bold leading-[1.1] tracking-tight text-balance text-[#003347] sm:text-4xl md:text-5xl">
+            {post.title}
+          </h1>
+
+          {post.excerpt && (
+            <p className="mt-5 text-lg leading-relaxed text-slate-600 md:text-xl">{post.excerpt}</p>
+          )}
+        </header>
+
+        {/* Featured image: wider than the text column */}
+        {post.featuredImage && (
+          <div className="mt-8 md:mt-10">
+            <SanityImageView
+              image={post.featuredImage}
+              width={1400}
+              height={788}
+              fit="cover"
+              sizes="(max-width: 1024px) 100vw, 1024px"
+            />
+          </div>
+        )}
+
+        {/* Body: comfortable reading width */}
+        <div className="mx-auto mt-8 max-w-3xl space-y-5 text-[1.0625rem] leading-8 text-slate-700 md:mt-10">
+          <PortableText value={post.body as never} components={articleComponents} />
+        </div>
+
+        {/* Gallery */}
+        {post.gallery?.length ? (
+          <section aria-labelledby="gallery-heading" className="mt-12 border-t border-[#003347]/15 pt-8">
+            <h2 id="gallery-heading" className={`${heading} mb-6 text-2xl font-bold`}>
+              Gallery
+            </h2>
+            <div className="grid gap-6 sm:grid-cols-2">
+              {post.gallery.map((image, index) => (
+                <SanityImageView
+                  key={image._key || index}
+                  image={image}
+                  sizes="(max-width: 640px) 100vw, 50vw"
+                />
+              ))}
+            </div>
+          </section>
+        ) : null}
+
+        {/* Footer */}
+        <footer className="mx-auto mt-12 max-w-3xl border-t border-[#003347]/15 pt-6">{backLink}</footer>
+      </div>
+    </article>
   );
 }

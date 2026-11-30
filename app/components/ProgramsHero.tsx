@@ -1,8 +1,10 @@
 import Link from "next/link";
+import { body, display } from "../fonts";
 
 interface HeroProps {
   title: string;
   subtitle: string;
+  backgroundImage?: string;
   ctaPrimary?: { label: string; href: string };
   ctaSecondary?: { label: string; href: string };
 }
@@ -10,40 +12,40 @@ interface HeroProps {
 export default function Hero({
   title,
   subtitle,
+  backgroundImage = "/office.jpg",
   ctaPrimary,
   ctaSecondary,
 }: HeroProps) {
   return (
-    <section className="relative min-h-[50vh] flex items-center text-white px-6 py-16 md:py-20">
-      {/* Background */}
-      <div className="absolute inset-0 -z-10">
-        <img
-          src="/office.jpg"
-          alt="Aussiz Education Office"
-          className="w-full h-full object-cover object-top"
-        />
+    <section
+      className={`${display.variable} ${body.variable} relative isolate overflow-hidden bg-[#003347] font-[family-name:var(--font-hero-body)] text-white`}
+    >
+      {/* Background photo: stays clearly visible, only dimmed slightly */}
+      <img
+        src={backgroundImage}
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 h-full w-full object-cover object-top"
+      />
+      <div className="absolute inset-0 -z-10 bg-[#003347]/40 md:bg-transparent" />
 
-        {/* Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#52658C]/95 via-[#52658C]/85 to-[#52658C]/50" />
-      </div>
-
-      {/* Content */}
-      <div className="max-w-7xl mx-auto w-full">
-        <div className="max-w-2xl">
-          <h1 className="fira-sans-bold text-4xl sm:text-5xl md:text-5xl leading-tight mb-5">
+      <div className="mx-auto flex min-h-[26rem] max-w-7xl items-center px-4 py-12 sm:px-6 md:min-h-[32rem] md:py-16">
+        {/* Solid content panel: sharp corners, orange top rule */}
+        <div className="w-full max-w-2xl rounded-sm border-t-4 border-[#E97304] bg-[#003347]/95 p-6 shadow-2xl shadow-black/30 sm:p-10 md:p-12">
+          <h1 className="font-[family-name:var(--font-hero-display)] text-3xl font-bold leading-[1.1] tracking-tight text-balance sm:text-4xl md:text-5xl">
             {title}
           </h1>
 
-          <p className="fira-sans-regular text-lg md:text-xl text-blue-100/90 leading-relaxed mb-8">
+          <p className="mt-5 max-w-[60ch] text-base leading-relaxed text-white/80 sm:text-lg">
             {subtitle}
           </p>
 
           {(ctaPrimary || ctaSecondary) && (
-            <div className="flex flex-col sm:flex-row gap-4">
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               {ctaPrimary && (
                 <Link
                   href={ctaPrimary.href}
-                  className="inline-block bg-[#E97304] hover:bg-[#DB7A11] text-white px-10 py-3 rounded-full transition-colors text-center fira-sans-medium"
+                  className="inline-flex items-center justify-center rounded-sm bg-[#E97304] px-7 py-3 text-center text-base font-semibold text-[#003347] transition-colors hover:bg-[#F28A24] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
                   {ctaPrimary.label}
                 </Link>
@@ -52,7 +54,7 @@ export default function Hero({
               {ctaSecondary && (
                 <Link
                   href={ctaSecondary.href}
-                  className="inline-block border-2 border-white text-white hover:bg-white hover:text-[#003347] px-10 py-3 rounded-full transition-colors text-center fira-sans-medium"
+                  className="inline-flex items-center justify-center rounded-sm border border-white/40 px-7 py-3 text-center text-base font-semibold text-white transition-colors hover:border-white hover:bg-white hover:text-[#003347] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
                   {ctaSecondary.label}
                 </Link>

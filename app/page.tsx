@@ -8,10 +8,10 @@ export default function Home() {
   return (
     <div>
       <Hero
-        title="INTERNATIONAL LANGUAGE TRAINING &amp; TEST CENTER"
-        subtitle="Prepare for IELTS, PTE Academic, or German language exams with certified trainers"
+        title="IELTS TRAINING & OFFICIAL TEST CENTRE"
+        subtitle="Prepare for your IELTS exam with focused training at an official British Council IELTS examination centre in Eldoret."
         ctaPrimary={{ label: "Book IELTS Test", href: "/programs/ielts-booking" }}
-        ctaSecondary={{ label: "Enroll in Classes", href: "/programs" }}
+        ctaSecondary={{ label: "Explore Courses", href: "/programs" }}
       />
       <StatsSection />
       <CoursesGrid />
