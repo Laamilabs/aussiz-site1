@@ -35,57 +35,57 @@ export default function TestimonialCard({
   };
 
   return (
-    <div className="bg-white dark:bg-[#003347]/40 border border-gray-100 dark:border-white/10 rounded-2xl p-6 shadow-sm flex flex-col justify-between transition-colors duration-300">
+    <article className="flex h-full flex-col justify-between rounded-sm border border-[#003347]/15 border-t-4 border-t-[#003347] bg-white p-5 sm:p-6">
       <div>
         {/* Header: Score badge + Google Icon */}
         <div className="flex items-center justify-between mb-4">
           {score ? (
-            <span className="inline-block bg-[#E97304] text-white text-xs font-bold px-3 py-1 rounded-full">
+            <span className="inline-block rounded-sm bg-[#E97304] px-2.5 py-1 text-xs font-bold text-[#003347]">
               {score}
             </span>
           ) : (
             <span />
           )}
-          <div className="flex items-center gap-1.5 bg-gray-50 dark:bg-white/5 px-2.5 py-1 rounded-full border border-gray-100 dark:border-white/10">
+          <div className="flex items-center gap-1.5 rounded-sm border border-[#003347]/15 bg-[#F3F6F9] px-2.5 py-1">
             <FcGoogle size={16} />
-            <span className="text-xs font-medium text-gray-600 dark:text-gray-300">Google</span>
+            <span className="text-xs font-medium text-slate-600">Google</span>
           </div>
         </div>
 
         {/* Star Rating */}
-        <div className="flex items-center gap-1 mb-3">
+      <div className="mb-3 flex items-center gap-1">
           {renderStars(rating)}
         </div>
 
         {/* Review Text */}
-        <p className="text-gray-700 dark:text-gray-200 text-sm leading-relaxed mb-6 italic">
+        <p className="mb-6 text-sm leading-relaxed text-slate-700">
           &ldquo;{text}&rdquo;
         </p>
       </div>
 
       {/* User Info */}
-      <div className="flex items-center gap-3 border-t border-gray-100 dark:border-white/10 pt-4">
+      <div className="flex items-center gap-3 border-t border-[#003347]/15 pt-4">
         {avatarUrl ? (
           <img
             src={avatarUrl}
             alt={name}
-            className="w-10 h-10 rounded-full object-cover border border-gray-200 dark:border-white/20"
+            className="h-10 w-10 rounded-sm border border-[#003347]/15 object-cover"
           />
         ) : (
-          <div className="w-10 h-10 rounded-full bg-[#52658C] text-white flex items-center justify-center font-bold text-sm">
+          <div className="flex h-10 w-10 items-center justify-center rounded-sm bg-[#003347] text-sm font-bold text-white">
             {name.charAt(0)}
           </div>
         )}
 
         <div>
-          <div className="text-sm font-semibold text-[#52658C] dark:text-white leading-tight">
+          <div className="text-sm font-semibold leading-tight text-[#003347]">
             {name}
           </div>
-          <div className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+          <div className="mt-0.5 text-xs text-slate-500">
             {role} {date && `• ${date}`}
           </div>
         </div>
       </div>
-    </div>
+    </article>
   );
 }

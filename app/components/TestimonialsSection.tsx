@@ -148,7 +148,7 @@ export default function TestimonialsSection() {
   };
 
   return (
-    <section className="py-16 px-4 bg-white dark:bg-[#003347] transition-colors duration-300">
+    <section className="bg-white px-4 py-12 [color-scheme:light] sm:py-16">
       <style>{`
         @keyframes ttlFadeUp {
           from { opacity: 0; transform: translateY(10px); }
@@ -175,10 +175,10 @@ export default function TestimonialsSection() {
 
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-12">
-          <h2 className="ttl-fade text-3xl font-bold text-[#52658C] dark:text-white">
-            Student Success Stories
+          <h2 className="ttl-fade font-[family-name:var(--font-hero-display)] text-3xl font-bold tracking-tight text-[#003347]">
+            What our learners say
           </h2>
-          <span className="ttl-rule mt-4 block h-0.5 w-16 bg-[#52658C]/40 dark:bg-white/30 mx-auto" />
+          <span aria-hidden="true" className="ttl-rule mx-auto mt-4 block h-0.5 w-16 bg-[#E97304]" />
         </div>
 
         {loading ? (
@@ -186,7 +186,7 @@ export default function TestimonialsSection() {
             {[1, 2, 3].map((n) => (
               <div
                 key={n}
-                className="h-48 rounded-sm border border-gray-100 dark:border-white/10 bg-gray-50 dark:bg-white/5 animate-pulse"
+                className="h-48 rounded-sm border border-[#003347]/15 border-t-4 border-t-[#003347] bg-[#F3F6F9] motion-safe:animate-pulse"
               />
             ))}
           </div>
@@ -224,7 +224,7 @@ export default function TestimonialsSection() {
             <div className="mt-8 flex items-center gap-6">
               <div
                 aria-hidden
-                className="relative flex-1 h-0.5 bg-[#52658C]/20 dark:bg-white/15"
+                className="relative h-0.5 flex-1 bg-[#003347]/15"
               >
                 <span
                   className="absolute top-0 left-0 h-full w-1/4 bg-[#E97304] transition-[left] duration-200"
@@ -237,7 +237,7 @@ export default function TestimonialsSection() {
                   onClick={() => scrollByCard(-1)}
                   disabled={!canPrev}
                   aria-label="Previous reviews"
-                  className="grid place-items-center w-11 h-11 rounded-sm border border-[#52658C]/30 dark:border-white/20 text-[#52658C] dark:text-white text-xl hover:bg-[#52658C] hover:text-white dark:hover:bg-white dark:hover:text-[#003347] transition-colors disabled:opacity-30 disabled:pointer-events-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E97304]"
+                  className="grid h-11 w-11 place-items-center rounded-sm border border-[#003347]/25 text-xl text-[#003347] transition-colors hover:bg-[#003347] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E97304] disabled:pointer-events-none disabled:opacity-30"
                 >
                   <HiChevronLeft />
                 </button>
@@ -245,7 +245,7 @@ export default function TestimonialsSection() {
                   onClick={() => scrollByCard(1)}
                   disabled={!canNext}
                   aria-label="Next reviews"
-                  className="grid place-items-center w-11 h-11 rounded-sm border border-[#52658C]/30 dark:border-white/20 text-[#52658C] dark:text-white text-xl hover:bg-[#52658C] hover:text-white dark:hover:bg-white dark:hover:text-[#003347] transition-colors disabled:opacity-30 disabled:pointer-events-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E97304]"
+                  className="grid h-11 w-11 place-items-center rounded-sm border border-[#003347]/25 text-xl text-[#003347] transition-colors hover:bg-[#003347] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E97304] disabled:pointer-events-none disabled:opacity-30"
                 >
                   <HiChevronRight />
                 </button>
@@ -253,14 +253,14 @@ export default function TestimonialsSection() {
             </div>
           </div>
         ) : (
-          <p className="text-center text-sm text-gray-600 dark:text-white/70">
+          <p className="text-center text-sm text-slate-600">
             Student reviews will appear here when available.
           </p>
         )}
         <div className="mt-8 text-center">
           <Link
             href="/about/testimonials"
-            className="inline-flex min-h-11 items-center justify-center rounded-sm border border-[#003347]/30 px-6 py-2.5 text-sm font-semibold text-[#003347] transition-colors hover:border-[#E97304] hover:bg-[#E97304] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E97304] dark:border-white/30 dark:text-white dark:hover:border-[#E97304] dark:hover:text-[#003347]"
+            className="inline-flex min-h-11 items-center justify-center rounded-sm border border-[#003347]/30 px-6 py-2.5 text-sm font-semibold text-[#003347] transition-colors hover:border-[#003347] hover:bg-[#003347] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E97304]"
           >
             More reviews <HiChevronRight aria-hidden="true" className="ml-2" />
           </Link>

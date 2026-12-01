@@ -68,8 +68,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col">
+    <html lang="en" className={`${display.variable} ${body.variable} h-full antialiased [color-scheme:light]`}>
+      <body className="min-h-full flex flex-col font-[family-name:var(--font-hero-body)]">
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

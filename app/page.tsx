@@ -3,6 +3,7 @@ import StatsSection from "./components/StatsSection";
 import CoursesGrid from "./components/CoursesGrid";
 import TestimonialsSection from "./components/TestimonialsSection";
 import CTASection from "./components/CTASection";
+import HomeNewsSpotlight from "./components/HomeNewsSpotlight";
 import { createPageMetadata } from "./seo";
 
 export const metadata = createPageMetadata({
@@ -15,13 +16,14 @@ export default function Home() {
   return (
     <div>
       <Hero
-        title="IELTS TRAINING & OFFICIAL TEST CENTRE"
+        title="IELTS training and official test centre"
         subtitle="Prepare for your IELTS exam with focused training at an official British Council IELTS examination centre in Eldoret."
-        ctaPrimary={{ label: "Book IELTS Test", href: "/programs/ielts-booking" }}
-        ctaSecondary={{ label: "Explore Courses", href: "/programs" }}
+        ctaPrimary={{ label: "Book an IELTS test", href: "/programs/ielts-booking" }}
+        ctaSecondary={{ label: "Explore courses", href: "/programs" }}
       />
       <StatsSection />
       <CoursesGrid />
+      <HomeNewsSpotlight />
       <TestimonialsSection />
       <CTASection />
     </div>

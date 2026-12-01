@@ -37,7 +37,7 @@ export default function Hero({
 
       <div className="mx-auto flex min-h-[28rem] max-w-7xl items-center px-4 py-12 sm:px-6 md:min-h-[34rem] md:py-20 lg:min-h-[38rem]">
         {/* Solid content panel: sharp corners, orange top rule */}
-        <div className="w-full max-w-2xl rounded-sm border-t-4 border-[#E97304] bg-[#003347]/95 p-6 shadow-2xl shadow-black/30 sm:p-10 md:p-12">
+        <div className="w-full max-w-2xl rounded-sm border-t-4 border-[#E97304] bg-[#003347]/95 p-6 sm:p-10 md:p-12">
           <h1 className="font-[family-name:var(--font-hero-display)] text-3xl font-bold leading-[1.1] tracking-tight text-balance sm:text-4xl md:text-5xl">
             {title}
           </h1>
