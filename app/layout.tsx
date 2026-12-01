@@ -8,13 +8,13 @@ const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://aussizeducationand
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "IELTS Test Centre and Language Training in Eldoret | Aussiz Education",
+  title: "IELTS Testing and Training in Eldoret and Kitale | Aussiz Education",
   description:
-    "Prepare for IELTS and sit your exam at an official British Council test centre in Eldoret, Kenya. Explore IELTS, PTE, German, English and computer training.",
+    "Prepare for IELTS and sit your exam at an official British Council test centre in Eldoret. Visit Aussiz Education in Eldoret or Kitale for language and computer training.",
   robots: { index: true, follow: true },
   openGraph: {
-    title: "IELTS Test Centre and Language Training in Eldoret | Aussiz Education",
-    description: "IELTS preparation and official British Council IELTS examinations, plus language and computer training in Eldoret, Kenya.",
+    title: "IELTS Testing and Training in Eldoret and Kitale | Aussiz Education",
+    description: "IELTS preparation and official British Council IELTS examinations in Eldoret, with training available in Kitale.",
     url: siteUrl,
     siteName: "Aussiz Education & Training Ltd",
     locale: "en_KE",
@@ -23,43 +23,69 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "IELTS Test Centre and Language Training in Eldoret | Aussiz Education",
-    description: "IELTS preparation and examinations, language and computer training in Eldoret, Kenya.",
+    title: "IELTS Testing and Training in Eldoret and Kitale | Aussiz Education",
+    description: "IELTS preparation and examinations in Eldoret, with training and a branch in Kitale.",
     images: ["/opengraph-image"],
   },
 };
 
 const organizationSchema = {
   "@context": "https://schema.org",
-  "@type": ["EducationalOrganization", "LocalBusiness"],
-  "@id": `${siteUrl}/#organization`,
-  name: "Aussiz Education & Training Ltd",
-  url: siteUrl,
-  image: `${siteUrl}/class.jpg`,
-  logo: `${siteUrl}/logo.png`,
-  description: "IELTS preparation and official British Council IELTS examinations, plus language and computer training in Eldoret, Kenya.",
-  telephone: ["+254725990232", "+254720480750"],
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "Komora Centre, 4th Floor, Rooms 413 & 415",
-    addressLocality: "Eldoret",
-    addressCountry: "KE",
-  },
-  openingHoursSpecification: [
+  "@graph": [
     {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-      opens: "08:00",
-      closes: "17:30",
+      "@type": "EducationalOrganization",
+      "@id": `${siteUrl}/#organization`,
+      name: "Aussiz Education & Training Ltd",
+      url: siteUrl,
+      logo: `${siteUrl}/logo.png`,
+      description: "IELTS preparation and official British Council IELTS examinations in Eldoret, with language and computer training in Eldoret and Kitale.",
+      telephone: ["+254725990232", "+254748822787"],
+      sameAs: ["https://maps.app.goo.gl/e8VdHBTcAyKTXRcD8", "https://www.tiktok.com/@aussizeducationieltseld"],
     },
     {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: "Saturday",
-      opens: "09:00",
-      closes: "13:00",
+      "@type": "LocalBusiness",
+      "@id": `${siteUrl}/#eldoret-centre`,
+      name: "Aussiz Education & Training Ltd — Eldoret centre",
+      parentOrganization: { "@id": `${siteUrl}/#organization` },
+      url: `${siteUrl}/contact#eldoret-centre`,
+      image: `${siteUrl}/class.jpg`,
+      telephone: "+254725990232",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Komora Centre, 4th Floor, Rooms 413 & 415",
+        addressLocality: "Eldoret",
+        addressCountry: "KE",
+      },
+      openingHoursSpecification: [
+        {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          opens: "08:00",
+          closes: "17:30",
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: "Saturday",
+          opens: "09:00",
+          closes: "13:00",
+        },
+      ],
+    },
+    {
+      "@type": "LocalBusiness",
+      "@id": `${siteUrl}/#kitale-branch`,
+      name: "Aussiz Education & Training Ltd — Kitale branch",
+      parentOrganization: { "@id": `${siteUrl}/#organization` },
+      url: `${siteUrl}/contact#kitale-branch`,
+      telephone: ["+254748822787", "+254725990232"],
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Teryet Business Center, Room 28",
+        addressLocality: "Kitale",
+        addressCountry: "KE",
+      },
     },
   ],
-  sameAs: ["https://maps.app.goo.gl/e8VdHBTcAyKTXRcD8", "https://www.tiktok.com/@aussizeducationieltseld"],
 };
 
 export default function RootLayout({

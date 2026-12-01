@@ -21,7 +21,7 @@ const body = Public_Sans({
 
 export const metadata = createPageMetadata({
   title: "About Aussiz Education & Training in Eldoret",
-  description: "Meet Aussiz Education & Training, an official IELTS test centre in Eldoret offering IELTS, PTE, German, English, healthcare and computer training.",
+  description: "Meet Aussiz Education & Training, an official IELTS test centre in Eldoret with a Kitale branch, offering IELTS, PTE, German, English, healthcare and computer training.",
   path: "/about",
 });
 
@@ -305,11 +305,11 @@ export default function AboutPage() {
                 <span>
                   Call or WhatsApp
                   <span className="mt-1 flex flex-wrap gap-x-4 gap-y-1 font-semibold">
-                    <a href="tel:+254725990232" className="underline decoration-[#E97304] decoration-2 underline-offset-4">
-                      0725 990 232
+                    <a href="tel:+254748822787" className="underline decoration-[#E97304] decoration-2 underline-offset-4">
+                      +254 748 822 787
                     </a>
-                    <a href="tel:+254720480750" className="underline decoration-[#E97304] decoration-2 underline-offset-4">
-                      0720 480 750
+                    <a href="tel:+254725990232" className="underline decoration-[#E97304] decoration-2 underline-offset-4">
+                      +254 725 990 232
                     </a>
                   </span>
                 </span>

@@ -15,9 +15,8 @@ const facts: { icon: ReactNode; title: string; detail: string; href?: string }[]
   },
   {
     icon: <FaMapMarkerAlt />,
-    title: "Visit us in Eldoret",
-    detail: "Komora Centre, 4th Floor, Rooms 413 & 415.",
-    href: "https://maps.app.goo.gl/e8VdHBTcAyKTXRcD8",
+    title: "Centres in Eldoret and Kitale",
+    detail: "Komora Centre and Teryet Business Center.",
   },
 ];
 
@@ -27,7 +26,7 @@ export default function StatsSection() {
       <div className="mx-auto max-w-7xl">
         <div className="mb-7 max-w-2xl">
           <p className="mb-2 text-sm font-semibold text-slate-600">Aussiz Education &amp; Training</p>
-          <h2 className="font-[family-name:var(--font-hero-display)] text-3xl font-bold tracking-tight text-[#003347] sm:text-4xl">Trusted testing and training in Eldoret</h2>
+          <h2 className="font-[family-name:var(--font-hero-display)] text-3xl font-bold tracking-tight text-[#003347] sm:text-4xl">Training in Eldoret and Kitale</h2>
         </div>
 
         <ul className="grid list-none gap-px overflow-hidden rounded-sm border border-[#003347]/15 border-t-4 border-t-[#003347] bg-[#003347]/15 sm:grid-cols-2 lg:grid-cols-4">

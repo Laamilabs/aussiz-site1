@@ -18,8 +18,8 @@ const body = Public_Sans({
 });
 
 export const metadata = createPageMetadata({
-  title: "Contact Aussiz Education in Eldoret",
-  description: "Contact Aussiz Education & Training in Eldoret, Kenya to ask about IELTS, PTE, German language courses and other training programmes.",
+  title: "Contact Aussiz Education in Eldoret and Kitale",
+  description: "Visit or contact Aussiz Education & Training in Eldoret or Kitale for IELTS, PTE, German, English and other training programmes.",
   path: "/contact",
 });
 
@@ -43,7 +43,7 @@ export default function ContactPage() {
             Contact us
           </h1>
           <p className="mt-4 max-w-[60ch] text-base leading-relaxed text-white/80 sm:text-lg">
-            Tell us what you need and our team will help you choose the next step.
+            Visit our Eldoret centre or Kitale branch, or send us an inquiry and our team will help you choose the next step.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <a
@@ -60,7 +60,7 @@ export default function ContactPage() {
               className="inline-flex items-center justify-center gap-2.5 rounded-sm border border-white/40 px-7 py-3 text-base font-semibold text-white transition-colors hover:border-white hover:bg-white hover:text-[#003347] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               <FaMapMarkerAlt aria-hidden="true" className="h-4 w-4" />
-              Get directions
+              Get directions to Eldoret
             </a>
           </div>
         </div>
@@ -82,7 +82,7 @@ export default function ContactPage() {
           {/* Visit */}
           <div className="order-2 rounded-sm border border-[#003347]/15 border-t-4 border-t-[#003347] bg-white p-6 sm:p-8 lg:order-1">
             <h2 className="font-[family-name:var(--font-hero-display)] text-2xl font-bold tracking-tight text-[#003347]">
-              Visit our centre
+              Visit our centres
             </h2>
 
             <ul className="mt-6 space-y-6 text-slate-700">
@@ -90,10 +90,21 @@ export default function ContactPage() {
                 <span aria-hidden="true" className={iconTile}>
                   <FaMapMarkerAlt />
                 </span>
-                <address className="not-italic">
-                  <p className="font-semibold text-[#003347]">Komora Centre</p>
+                <address id="eldoret-centre" className="not-italic">
+                  <p className="font-semibold text-[#003347]">Eldoret centre · Komora Centre</p>
                   <p className="text-sm leading-relaxed">4th Floor, Rooms 413 &amp; 415</p>
                   <p className="text-sm leading-relaxed">Eldoret, Kenya</p>
+                </address>
+              </li>
+
+              <li className="flex items-start gap-4">
+                <span aria-hidden="true" className={iconTile}>
+                  <FaMapMarkerAlt />
+                </span>
+                <address id="kitale-branch" className="not-italic">
+                  <p className="font-semibold text-[#003347]">Kitale branch</p>
+                  <p className="text-sm leading-relaxed">Teryet Business Center, Room 28</p>
+                  <p className="text-sm leading-relaxed">Kitale, Kenya</p>
                 </address>
               </li>
 
@@ -104,8 +115,8 @@ export default function ContactPage() {
                 <div>
                   <p className="font-semibold text-[#003347]">Call or WhatsApp</p>
                   <p className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-                    <a href="tel:+254725990232" className={link}>0725 990 232</a>
-                    <a href="tel:+254720480750" className={link}>0720 480 750</a>
+                    <a href="tel:+254748822787" className={link}>+254 748 822 787</a>
+                    <a href="tel:+254725990232" className={link}>+254 725 990 232</a>
                   </p>
                   <a
                     href="https://wa.me/254725990232"
@@ -136,7 +147,7 @@ export default function ContactPage() {
                   <FaRegClock />
                 </span>
                 <div className="flex-1">
-                  <p className="font-semibold text-[#003347]">Business hours</p>
+              <p className="font-semibold text-[#003347]">Eldoret business hours</p>
                   <dl className="mt-2 divide-y divide-[#003347]/10 border-y border-[#003347]/10 text-sm">
                     {hours.map((h) => (
                       <div key={h.days} className="flex justify-between gap-4 py-2">
@@ -151,14 +162,14 @@ export default function ContactPage() {
 
             <div className="mt-8 overflow-hidden rounded-sm border border-[#003347]/15">
               <iframe
-                title="Aussiz Education location, Komora Centre, Eldoret"
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d105227.16393114235!2d35.12904874335937!3d0.5176198000000267!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x17810179667d6d9f%3A0x4ee051166531a269!2sAussiz%20Education%20%26%20Training!5e1!3m2!1sen!2ske!4v1795814244846!5m2!1sen!2ske"
+                title="Map for Aussiz Education & Training's Eldoret centre"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31917.24403598631!2d35.235135474316394!3d0.5176198000000267!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x17810179667d6d9f%3A0x4ee051166531a269!2sAussiz%20Education%20%26%20Training!5e0!3m2!1sen!2ske!4v1796116111424!5m2!1sen!2ske"
                 width="100%"
-                height="300"
+                height="360"
                 style={{ border: 0 }}
                 allowFullScreen
                 loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
+                referrerPolicy="strict-origin-when-cross-origin"
               />
             </div>
           </div>

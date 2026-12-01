@@ -79,7 +79,7 @@ export default function Footer() {
 
             <p className="max-w-xs leading-relaxed text-white/70">
               IELTS preparation and official British Council IELTS examinations
-              in Eldoret, Kenya.
+              in Eldoret, with a branch in Kitale.
             </p>
 
             <a
@@ -131,9 +131,16 @@ export default function Footer() {
               Visit us
             </h2>
             <address className="space-y-1 not-italic text-white/70 leading-relaxed">
+              <p className="font-semibold text-white">Eldoret centre</p>
               <p>Komora Centre, 4th Floor</p>
-              <p>Rooms 413</p>
+              <p>Rooms 413 &amp; 415</p>
               <p>Eldoret, Kenya</p>
+              <p><a href="tel:+254725990232" className="rounded-sm underline decoration-[#E97304] underline-offset-2">+254 725 990 232</a></p>
+              <p className="pt-3 font-semibold text-white">Kitale branch</p>
+              <p>Teryet Business Center, Room 28</p>
+              <p>Kitale, Kenya</p>
+              <p><a href="tel:+254748822787" className="rounded-sm underline decoration-[#E97304] underline-offset-2">+254 748 822 787</a></p>
+              <p><a href="tel:+254725990232" className="rounded-sm underline decoration-[#E97304] underline-offset-2">+254 725 990 232</a></p>
             </address>
             <a
               href="mailto:info@aussizeducationandtraining.net"
